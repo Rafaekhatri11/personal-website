@@ -25,7 +25,8 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   if (!p) return {};
   const description = `${p.subhead} ${p.summary}`;
   return {
-    title: `${p.title}: ${p.headline}`,
+    // e.g. "LedgerIQ Case Study: Trial balance automation for faster tax prep"
+    title: `${p.title} Case Study: ${p.subhead.replace(/\.$/, "")}`,
     description,
     alternates: { canonical: `/work/${p.slug}` },
     openGraph: {
@@ -44,6 +45,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
   const p = getProject(slug);
   if (!p) notFound();
   const next = getNextProject(slug);
+  const meta = p.year ? [...p.meta, { label: "Year", value: p.year }] : p.meta;
 
   const breadcrumbLd = {
     "@context": "https://schema.org",
@@ -55,8 +57,22 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
     ],
   };
 
+  const caseStudyLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: `${p.title}: ${p.headline}`,
+    description: `${p.subhead} ${p.summary}`,
+    url: `${site.url}/work/${p.slug}`,
+    image: `${site.url}${p.cover.src}`,
+    author: { "@type": "Person", name: site.name, url: site.url },
+    keywords: p.stack.join(", "),
+    ...(p.year && { datePublished: p.year }),
+    ...(p.updated && { dateModified: p.updated }),
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(caseStudyLd).replace(/</g, "\\u003c") }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd).replace(/</g, "\\u003c") }} />
       <ProjectHeader />
       <main id="main">
@@ -97,7 +113,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
             className="fade-in mt-2 grid grid-cols-2 gap-3.5 border-t border-line pt-3.5 md:grid-cols-4 md:gap-6 md:pt-6"
             style={{ ["--d" as string]: "340ms" }}
           >
-            {p.meta.map((m) => (
+            {meta.map((m) => (
               <div key={m.label}>
                 <dt className="label">{m.label}</dt>
                 <dd className="mt-1 text-sm md:mt-1.5 md:text-base">{m.value}</dd>

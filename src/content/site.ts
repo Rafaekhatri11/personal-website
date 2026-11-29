@@ -16,9 +16,13 @@ export const site = {
   resumeUrl: "/resume.pdf",
   /** Add a Cal.com / Calendly link to show “Pick a time on my calendar”. */
   calendarUrl: "",
-  title: "Muhammad Rafae Khatri · Full Stack & AWS Developer",
+  title: "Freelance Full Stack & AWS Developer | Next.js, Serverless · Rafae Khatri",
   description:
-    "Full-stack developer & architect with 5+ years and 50+ projects. I build fast web apps with React, Next.js and TypeScript, and serverless AWS backends that scale for less.",
+    "Hire a freelance full-stack & AWS developer with 5+ years and 50+ projects. SaaS MVPs in Next.js, React & TypeScript, serverless AWS backends and CI/CD for US, UK & EU teams.",
+  /** Regions you work with; used in structured data. */
+  areaServed: ["United States", "United Kingdom", "European Union"],
+  /** Bump this when you change homepage content (used as the sitemap lastModified). */
+  updated: "2026-11-29",
 };
 
 export const nav = [
@@ -284,7 +288,7 @@ export const team: TeamMember[] = [
     kicker: "Founder · Build",
     service: "Build",
     role: "Full stack & AWS developer · Web apps & cloud",
-    avatar: "/images/rafae.png",
+    avatar: "/images/rafae.webp",
     location: `${site.location} · ${site.hours}`,
     headline: "I handle everything from the interface to the infrastructure, so products ship faster and scale cleanly.",
     bio: "I help startups and small businesses build full-stack web applications that scale efficiently: frontends, backend APIs, databases and AWS infrastructure. I care about clean architecture (DDD, SOLID), observability, and systems that are as simple as possible but no simpler.",
@@ -298,7 +302,7 @@ export const team: TeamMember[] = [
     kicker: "Teammate · Build",
     service: "Build",
     role: "Full stack & AI engineer",
-    avatar: "/images/yousuf.png",
+    avatar: "/images/yousuf.webp",
     location: `${site.location} · ${site.hours}`,
     headline: "I build full-stack products and the AI features inside them, from the API and database to the LLM agent that talks to users.",
     bio: " I am a Full Stack Developer with 8+ years of industry experience, specializing in building scalable, high-performance web and mobile applications. My expertise spans backend development, full-stack engineering, cloud technologies, and modern AI-powered solutions.",

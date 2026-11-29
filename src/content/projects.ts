@@ -19,6 +19,10 @@ export type Project = {
   links?: { label: string; url: string }[];
   /** Only filled values are rendered. Add Role / Year when ready. */
   meta: { label: string; value: string }[];
+  /** Year the project shipped, e.g. "2025". Shown in the case-study meta and used in structured data. */
+  year?: string;
+  /** Last time this case study was edited (YYYY-MM-DD). Used for the sitemap and structured data. */
+  updated?: string;
   stack: string[];
   cover: { src: string; alt: string; width: number; height: number };
   overview: string;
